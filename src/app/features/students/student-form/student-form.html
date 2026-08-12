@@ -1,0 +1,128 @@
+<section class="student-form">
+  <header class="student-form__header">
+    <div>
+      <p class="student-form__eyebrow">Student Information</p>
+      <h2>{{ isEdit() ? 'Edit student' : 'Add student' }}</h2>
+      <p class="student-form__copy">
+        Class and section dropdowns come from Settings masters.
+      </p>
+    </div>
+    <a routerLink="/app/students" class="btn btn--ghost">Back to list</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="student-form__error">{{ errorMessage() }}</p>
+  }
+
+  <form class="card form" [formGroup]="form" (ngSubmit)="save()">
+    <div class="form__section">
+      <h3>Basic details</h3>
+      <div class="form__grid">
+        <label>
+          <span>Admission No</span>
+          <input formControlName="admissionNo" />
+        </label>
+        <label>
+          <span>Admission Date</span>
+          <input type="date" formControlName="admissionDate" />
+        </label>
+        <label>
+          <span>First name</span>
+          <input formControlName="firstName" />
+        </label>
+        <label>
+          <span>Last name</span>
+          <input formControlName="lastName" />
+        </label>
+        <label>
+          <span>Gender</span>
+          <select formControlName="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>
+          <span>Date of birth</span>
+          <input type="date" formControlName="dateOfBirth" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select formControlName="status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="transferred">Transferred</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form__section">
+      <h3>Class mapping</h3>
+      <div class="form__grid">
+        <label>
+          <span>Class</span>
+          <select formControlName="classId">
+            <option value="">Select class</option>
+            @for (cls of masters.classes(); track cls.id) {
+              @if (cls.isActive || cls.id === form.controls.classId.value) {
+                <option [value]="cls.id">{{ cls.name }}</option>
+              }
+            }
+          </select>
+        </label>
+        <label>
+          <span>Section</span>
+          <select formControlName="sectionId">
+            <option value="">Select section</option>
+            @for (section of sectionOptions(); track section.id) {
+              <option [value]="section.id">{{ section.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Roll No</span>
+          <input formControlName="rollNo" />
+        </label>
+        <label>
+          <span>Academic Year ID</span>
+          <input formControlName="academicYearId" readonly />
+        </label>
+      </div>
+      @if (!masters.classes().length) {
+        <p class="hint">
+          No classes found. Pehle Settings → Classes me class add karein.
+        </p>
+      }
+    </div>
+
+    <div class="form__section">
+      <h3>Parent / Guardian</h3>
+      <div class="form__grid">
+        <label>
+          <span>Parent name</span>
+          <input formControlName="parentName" />
+        </label>
+        <label>
+          <span>Phone (10 digits)</span>
+          <input formControlName="parentPhone" maxlength="10" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" formControlName="parentEmail" />
+        </label>
+        <label class="full">
+          <span>Address</span>
+          <textarea formControlName="address" rows="3"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary">
+        {{ isEdit() ? 'Update student' : 'Save student' }}
+      </button>
+      <a routerLink="/app/students" class="btn btn--ghost">Cancel</a>
+    </div>
+  </form>
+</section>

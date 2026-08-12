@@ -1,0 +1,145 @@
+.shell {
+  --ink: #10233f;
+  --muted: #5d6b7c;
+  --panel: #ffffff;
+  --line: #d7e0ea;
+  --accent: #0f6a6a;
+  --accent-soft: #e7f4f4;
+  --sidebar: #0b1c33;
+  --sidebar-text: #d7e4f5;
+
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(15, 106, 106, 0.12), transparent 28%),
+    linear-gradient(180deg, #f3f7fb 0%, #e8eef5 100%);
+  color: var(--ink);
+}
+
+.shell__sidebar {
+  background: linear-gradient(180deg, #102744 0%, var(--sidebar) 100%);
+  color: var(--sidebar-text);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.shell__brand {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0 0.5rem;
+}
+
+.shell__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.shell__brand strong {
+  display: block;
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.shell__brand small {
+  color: #93a7c0;
+}
+
+.shell__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.shell__nav a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.7rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shell__nav a:hover,
+.shell__nav a.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shell__topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.4rem 1.75rem 0.75rem;
+}
+
+.shell__eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.shell__topbar h1 {
+  margin: 0.2rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 650;
+}
+
+.shell__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shell__role {
+  text-transform: capitalize;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.shell__logout {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.shell__content {
+  padding: 0.75rem 1.75rem 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .shell__sidebar {
+    gap: 1rem;
+  }
+
+  .shell__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

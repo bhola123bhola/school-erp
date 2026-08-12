@@ -1,0 +1,37 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <p class="page__eyebrow">Overview</p>
+      <h2>Admin Dashboard</h2>
+    </div>
+  </header>
+
+  <div class="stats">
+    @for (card of cards; track card.label) {
+      <article class="stat">
+        <p>{{ card.label }}</p>
+        <strong>{{ card.value }}</strong>
+        <span>{{ card.hint }}</span>
+      </article>
+    }
+  </div>
+
+  <div class="panels">
+    <article class="panel">
+      <h3>Quick actions</h3>
+      <ul>
+        <li>Mark class attendance</li>
+        <li>Collect student fees</li>
+        <li>Publish exam results</li>
+        <li>Send parent notice</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <h3>Architecture ready</h3>
+      <p>
+        Core auth, role guards, HTTP interceptor, shell layout, and lazy feature
+        routes are set up for School ERP modules.
+      </p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,138 @@
+<section class="students">
+  <header class="students__header">
+    <div>
+      <p class="students__eyebrow">Student Information</p>
+      <h2>Students</h2>
+      <p class="students__copy">
+        Admission records linked with Settings masters (class / section / academic year).
+      </p>
+    </div>
+    <div class="students__header-actions">
+      <button type="button" class="btn btn--ghost" (click)="resetSample()">Reset sample</button>
+      <a routerLink="/app/students/new" class="btn btn--primary">Add student</a>
+    </div>
+  </header>
+
+  <div class="students__stats">
+    <article>
+      <span>Total</span>
+      <strong>{{ students.students().length }}</strong>
+    </article>
+    <article>
+      <span>Active</span>
+      <strong>{{ students.totalActive() }}</strong>
+    </article>
+    <article>
+      <span>Showing</span>
+      <strong>{{ filteredStudents().length }}</strong>
+    </article>
+  </div>
+
+  <div class="card students__filters">
+    <label>
+      <span>Search</span>
+      <input
+        type="search"
+        [ngModel]="filters().search"
+        (ngModelChange)="updateFilter('search', $event)"
+        placeholder="Name, admission no, phone, roll"
+      />
+    </label>
+
+    <label>
+      <span>Class</span>
+      <select
+        [ngModel]="filters().classId"
+        (ngModelChange)="updateFilter('classId', $event)"
+      >
+        <option value="">All classes</option>
+        @for (cls of masters.classes(); track cls.id) {
+          <option [value]="cls.id">{{ cls.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Section</span>
+      <select
+        [ngModel]="filters().sectionId"
+        (ngModelChange)="updateFilter('sectionId', $event)"
+      >
+        <option value="">All sections</option>
+        @for (section of sectionOptions(); track section.id) {
+          <option [value]="section.id">
+            {{ masters.className(section.classId) }} - {{ section.name }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Status</span>
+      <select
+        [ngModel]="filters().status"
+        (ngModelChange)="updateFilter('status', $event)"
+      >
+        <option value="">All</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="transferred">Transferred</option>
+      </select>
+    </label>
+
+    <button type="button" class="btn btn--ghost" (click)="clearFilters()">Clear</button>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Admission No</th>
+          <th>Student</th>
+          <th>Class / Section</th>
+          <th>Roll</th>
+          <th>Parent</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of filteredStudents(); track student.id) {
+          <tr>
+            <td>{{ student.admissionNo }}</td>
+            <td>
+              <strong>{{ student.firstName }} {{ student.lastName }}</strong>
+            </td>
+            <td>
+              {{ masters.className(student.classId) }} /
+              {{ masters.sectionName(student.sectionId) }}
+            </td>
+            <td>{{ student.rollNo }}</td>
+            <td>{{ student.parentName }}</td>
+            <td>{{ student.parentPhone }}</td>
+            <td>
+              <span class="badge" [class.badge--ok]="student.status === 'active'">
+                {{ statusLabel(student.status) }}
+              </span>
+            </td>
+            <td class="actions">
+              <a [routerLink]="['/app/students', student.id, 'edit']">Edit</a>
+              <button
+                type="button"
+                class="danger"
+                (click)="deleteStudent(student.id, student.firstName + ' ' + student.lastName)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty">No students found. Add a student or adjust filters.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

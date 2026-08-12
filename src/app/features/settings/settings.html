@@ -1,0 +1,359 @@
+<section class="settings">
+  <header class="settings__header">
+    <div>
+      <p class="settings__eyebrow">Masters</p>
+      <h2>Settings</h2>
+      <p class="settings__copy">
+        Academic year, classes, sections, subjects, and fee heads — Students aur Fees modules isi data pe chalenge.
+      </p>
+    </div>
+    <button type="button" class="btn btn--ghost" (click)="resetMasters()">Reset sample data</button>
+  </header>
+
+  @if (masters.activeYear(); as year) {
+    <p class="settings__active">Active session: <strong>{{ year.name }}</strong></p>
+  }
+
+  @if (message) {
+    <p class="settings__toast">{{ message }}</p>
+  }
+
+  <div class="settings__tabs" role="tablist">
+    @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        role="tab"
+        [class.is-active]="activeTab === tab.id"
+        (click)="setTab(tab.id)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div class="settings__grid">
+    <!-- Academic Years -->
+    @if (activeTab === 'years') {
+      <form class="card form" [formGroup]="yearForm" (ngSubmit)="saveYear()">
+        <h3>{{ editingId ? 'Edit academic year' : 'Add academic year' }}</h3>
+        <label>
+          <span>Name</span>
+          <input formControlName="name" placeholder="2025-26" />
+        </label>
+        <div class="form__row">
+          <label>
+            <span>Start date</span>
+            <input type="date" formControlName="startDate" />
+          </label>
+          <label>
+            <span>End date</span>
+            <input type="date" formControlName="endDate" />
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" formControlName="isActive" />
+          <span>Mark as active year</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">{{ editingId ? 'Update' : 'Save' }}</button>
+          @if (editingId) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of masters.years(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.startDate }}</td>
+                <td>{{ item.endDate }}</td>
+                <td>
+                  <span class="badge" [class.badge--ok]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button type="button" (click)="editYear(item)">Edit</button>
+                  <button type="button" class="danger" (click)="deleteYear(item.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- Classes -->
+    @if (activeTab === 'classes') {
+      <form class="card form" [formGroup]="classForm" (ngSubmit)="saveClass()">
+        <h3>{{ editingId ? 'Edit class' : 'Add class' }}</h3>
+        <label>
+          <span>Class name</span>
+          <input formControlName="name" placeholder="Class 1" />
+        </label>
+        <label>
+          <span>Order</span>
+          <input type="number" formControlName="numericOrder" min="1" />
+        </label>
+        <label class="check">
+          <input type="checkbox" formControlName="isActive" />
+          <span>Active</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">{{ editingId ? 'Update' : 'Save' }}</button>
+          @if (editingId) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Order</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of masters.classes(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.numericOrder }}</td>
+                <td>
+                  <span class="badge" [class.badge--ok]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button type="button" (click)="editClass(item)">Edit</button>
+                  <button type="button" class="danger" (click)="deleteClass(item.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- Sections -->
+    @if (activeTab === 'sections') {
+      <form class="card form" [formGroup]="sectionForm" (ngSubmit)="saveSection()">
+        <h3>{{ editingId ? 'Edit section' : 'Add section' }}</h3>
+        <label>
+          <span>Class</span>
+          <select formControlName="classId">
+            <option value="">Select class</option>
+            @for (cls of masters.classes(); track cls.id) {
+              <option [value]="cls.id">{{ cls.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Section name</span>
+          <input formControlName="name" placeholder="A" />
+        </label>
+        <label>
+          <span>Capacity</span>
+          <input type="number" formControlName="capacity" min="1" />
+        </label>
+        <label class="check">
+          <input type="checkbox" formControlName="isActive" />
+          <span>Active</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">{{ editingId ? 'Update' : 'Save' }}</button>
+          @if (editingId) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Class</th>
+              <th>Capacity</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of masters.sections(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ masters.className(item.classId) }}</td>
+                <td>{{ item.capacity }}</td>
+                <td>
+                  <span class="badge" [class.badge--ok]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button type="button" (click)="editSection(item)">Edit</button>
+                  <button type="button" class="danger" (click)="deleteSection(item.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- Subjects -->
+    @if (activeTab === 'subjects') {
+      <form class="card form" [formGroup]="subjectForm" (ngSubmit)="saveSubject()">
+        <h3>{{ editingId ? 'Edit subject' : 'Add subject' }}</h3>
+        <label>
+          <span>Class</span>
+          <select formControlName="classId">
+            <option value="">Select class</option>
+            @for (cls of masters.classes(); track cls.id) {
+              <option [value]="cls.id">{{ cls.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Subject name</span>
+          <input formControlName="name" placeholder="Mathematics" />
+        </label>
+        <label>
+          <span>Code</span>
+          <input formControlName="code" placeholder="MATH" />
+        </label>
+        <label class="check">
+          <input type="checkbox" formControlName="isActive" />
+          <span>Active</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">{{ editingId ? 'Update' : 'Save' }}</button>
+          @if (editingId) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Code</th>
+              <th>Class</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of masters.subjects(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.code }}</td>
+                <td>{{ masters.className(item.classId) }}</td>
+                <td>
+                  <span class="badge" [class.badge--ok]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button type="button" (click)="editSubject(item)">Edit</button>
+                  <button type="button" class="danger" (click)="deleteSubject(item.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- Fee Heads -->
+    @if (activeTab === 'feeHeads') {
+      <form class="card form" [formGroup]="feeHeadForm" (ngSubmit)="saveFeeHead()">
+        <h3>{{ editingId ? 'Edit fee head' : 'Add fee head' }}</h3>
+        <label>
+          <span>Name</span>
+          <input formControlName="name" placeholder="Tuition Fee" />
+        </label>
+        <label>
+          <span>Code</span>
+          <input formControlName="code" placeholder="TUITION" />
+        </label>
+        <div class="form__row">
+          <label>
+            <span>Amount (₹)</span>
+            <input type="number" formControlName="amount" min="0" />
+          </label>
+          <label>
+            <span>Frequency</span>
+            <select formControlName="frequency">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="yearly">Yearly</option>
+              <option value="one-time">One-time</option>
+            </select>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" formControlName="isActive" />
+          <span>Active</span>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">{{ editingId ? 'Update' : 'Save' }}</button>
+          @if (editingId) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Code</th>
+              <th>Amount</th>
+              <th>Frequency</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of masters.feeHeads(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.code }}</td>
+                <td>₹{{ item.amount }}</td>
+                <td>{{ item.frequency }}</td>
+                <td>
+                  <span class="badge" [class.badge--ok]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button type="button" (click)="editFeeHead(item)">Edit</button>
+                  <button type="button" class="danger" (click)="deleteFeeHead(item.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>
